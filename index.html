@@ -1,0 +1,2037 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Impulsa IA — Transforma tu negocio con Inteligencia Artificial</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@300;400;500;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #02060F;
+  --bg2: #060D1A;
+  --surface: #0A1628;
+  --surface2: #0F1E35;
+  --surface3: #152240;
+  --border: rgba(0,180,255,0.12);
+  --border2: rgba(0,180,255,0.25);
+  --cyan: #00B4FF;
+  --cyan2: #00D4FF;
+  --violet: #7B5EFF;
+  --violet2: #9B7FFF;
+  --green: #00FFB2;
+  --gold: #C8A96E;
+  --text: #E8F0FF;
+  --text2: #A8B8D0;
+  --muted: #506070;
+  --glow-cyan: rgba(0,180,255,0.2);
+  --glow-violet: rgba(123,94,255,0.2);
+  --font-display: 'Clash Display', sans-serif;
+  --font-body: 'Cabinet Grotesk', sans-serif;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:var(--font-body);font-weight:400;
+  overflow-x:hidden;cursor:none;
+}
+
+/* ═══ CURSOR ═══ */
+#cur{position:fixed;z-index:99999;pointer-events:none;top:0;left:0}
+#cur-dot{
+  width:7px;height:7px;
+  background:var(--cyan);
+  border-radius:50%;
+  position:absolute;
+  top:-3.5px;left:-3.5px;
+  box-shadow:0 0 8px 2px rgba(0,180,255,.7),0 0 16px 4px rgba(0,180,255,.3);
+  transition:transform .12s ease, width .2s ease, height .2s ease, background .2s ease;
+}
+body:has(a:hover) #cur-dot,
+body:has(button:hover) #cur-dot{
+  width:10px;height:10px;
+  top:-5px;left:-5px;
+  background:#fff;
+  box-shadow:0 0 12px 4px rgba(0,180,255,.9),0 0 28px 8px rgba(0,180,255,.35);
+}
+body:has(input:focus) #cur-dot{
+  width:3px;height:16px;border-radius:2px;
+  top:-8px;left:-1.5px;
+  background:var(--cyan);
+  box-shadow:0 0 8px 3px rgba(0,180,255,.6);
+}
+
+/* ═══ CANVAS BG ═══ */
+#universe{position:fixed;inset:0;z-index:0;opacity:.85}
+
+/* ═══ NAV ═══ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 4%;height:68px;
+  transition:all .4s;
+}
+nav.scrolled{
+  background:rgba(2,6,15,.88);backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-box{height:40px;width:auto;display:flex;align-items:center}
+.brand-name{font-family:var(--font-display);font-weight:700;font-size:1.15rem;letter-spacing:-.02em;color:var(--text)}
+.brand-name em{color:var(--cyan);font-style:normal}
+
+.nav-center{display:flex;align-items:center;gap:2px;list-style:none}
+.nav-center>li>a{
+  display:block;padding:8px 14px;color:var(--text2);text-decoration:none;
+  font-size:.83rem;font-weight:500;border-radius:8px;letter-spacing:.02em;
+  transition:all .2s;
+}
+.nav-center>li>a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+
+/* MEGA MENU */
+.has-mega:hover .mega{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.mega{
+  position:absolute;top:calc(100% + 8px);left:50%;
+  transform:translateX(-50%) translateY(-10px);
+  background:var(--surface);border:1px solid var(--border2);
+  border-radius:18px;padding:20px;
+  min-width:480px;
+  opacity:0;visibility:hidden;
+  transition:all .25s cubic-bezier(.23,1,.32,1);
+  box-shadow:0 32px 80px rgba(0,0,0,.6),0 0 80px rgba(0,180,255,.05);
+  display:grid;grid-template-columns:1fr 1fr;gap:6px;
+}
+.mega-item{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 14px;border-radius:10px;text-decoration:none;
+  transition:all .2s;
+}
+.mega-item:hover{background:rgba(0,180,255,.07)}
+.mega-icon{
+  width:36px;height:36px;border-radius:8px;flex-shrink:0;
+  background:rgba(0,180,255,.08);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:.95rem;
+}
+.mega-text{flex:1}
+.mega-title{font-size:.82rem;font-weight:600;color:var(--text);display:block;margin-bottom:2px}
+.mega-desc{font-size:.7rem;color:var(--muted);line-height:1.4}
+
+.nav-right{display:flex;align-items:center;gap:10px}
+.n-btn{
+  padding:8px 18px;border-radius:8px;font-size:.82rem;font-weight:500;
+  font-family:var(--font-body);cursor:pointer;transition:all .22s;
+}
+.n-btn.ghost{background:transparent;border:1px solid var(--border2);color:var(--text2)}
+.n-btn.ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.n-btn.solid{
+  background:linear-gradient(135deg,var(--violet),var(--cyan));
+  border:none;color:#fff;position:relative;overflow:hidden;
+}
+.n-btn.solid::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--cyan),var(--violet));
+  opacity:0;transition:opacity .3s;
+}
+.n-btn.solid:hover::before{opacity:1}
+.n-btn.solid span{position:relative;z-index:1}
+
+/* ═══ HERO ═══ */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;padding:100px 5% 80px;
+  position:relative;z-index:1;
+}
+
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:7px 20px;border-radius:100px;
+  border:1px solid rgba(0,180,255,.35);
+  background:rgba(0,180,255,.06);
+  font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--cyan);margin-bottom:36px;
+  animation:fadeUp .9s ease both;
+}
+.pulse{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulseAnim 2s infinite}
+@keyframes pulseAnim{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.6);opacity:.5}}
+
+.hero h1{
+  font-family:var(--font-display);font-weight:700;
+  font-size:clamp(3rem,7vw,6.5rem);
+  line-height:1.0;letter-spacing:-.035em;
+  max-width:1000px;
+  animation:fadeUp .9s .1s ease both;
+}
+.h1-line{display:block}
+.h1-gradient{
+  background:linear-gradient(135deg,var(--text) 0%,var(--cyan) 50%,var(--violet2) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.h1-ghost{
+  color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.15);
+  font-size:.7em;letter-spacing:-.01em;
+}
+
+.hero-desc{
+  max-width:560px;margin:28px auto 0;
+  font-size:1.05rem;line-height:1.8;color:var(--text2);
+  animation:fadeUp .9s .2s ease both;
+}
+
+.hero-cta{
+  display:flex;gap:14px;margin-top:48px;justify-content:center;flex-wrap:wrap;
+  animation:fadeUp .9s .3s ease both;
+}
+.cta-primary{
+  padding:15px 36px;border-radius:12px;font-size:.95rem;font-weight:700;
+  background:linear-gradient(135deg,var(--cyan),var(--violet));
+  border:none;color:#fff;cursor:pointer;
+  font-family:var(--font-body);transition:all .25s;
+  position:relative;overflow:hidden;
+  box-shadow:0 0 0 rgba(0,180,255,0);
+}
+.cta-primary:hover{transform:translateY(-2px);box-shadow:0 8px 40px rgba(0,180,255,.4)}
+.cta-secondary{
+  padding:15px 36px;border-radius:12px;font-size:.95rem;font-weight:600;
+  background:transparent;border:1px solid var(--border2);color:var(--text);
+  cursor:pointer;font-family:var(--font-body);transition:all .25s;
+}
+.cta-secondary:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-2px)}
+
+/* FLOATING METRICS */
+.hero-metrics{
+  display:flex;gap:56px;margin-top:80px;justify-content:center;flex-wrap:wrap;
+  animation:fadeUp .9s .45s ease both;
+  position:relative;
+}
+.hero-metrics::before{
+  content:'';position:absolute;top:50%;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--border2),transparent);
+  top:-24px;
+}
+.metric{text-align:center}
+.metric-n{
+  font-family:var(--font-display);font-weight:700;font-size:2.4rem;
+  letter-spacing:-.04em;color:var(--text);
+  background:linear-gradient(135deg,var(--text),var(--cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.metric-l{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:4px}
+
+/* FLOATING CARDS */
+.float-card{
+  position:absolute;
+  background:var(--surface);border:1px solid var(--border2);
+  border-radius:16px;padding:16px 20px;
+  font-size:.78rem;backdrop-filter:blur(20px);
+  box-shadow:0 20px 60px rgba(0,0,0,.5);
+  animation:float 6s ease-in-out infinite;
+}
+.float-card.left{left:2%;top:35%;animation-delay:0s}
+.float-card.right{right:2%;top:28%;animation-delay:-3s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.fc-label{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.fc-val{font-family:var(--font-display);font-weight:700;font-size:1.5rem;color:var(--green)}
+.fc-sub{font-size:.7rem;color:var(--text2);margin-top:2px}
+.fc-mini-bar{height:4px;border-radius:2px;background:var(--surface2);margin-top:10px;overflow:hidden}
+.fc-mini-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--violet),var(--cyan));width:78%;animation:expandBar 2s ease both 1s}
+@keyframes expandBar{from{width:0}to{width:78%}}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+/* ═══ SECTION BASE ═══ */
+.section{position:relative;z-index:1}
+.section-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.68rem;text-transform:uppercase;letter-spacing:.18em;
+  color:var(--cyan);margin-bottom:18px;
+}
+.section-tag::before{content:'';width:28px;height:1px;background:currentColor}
+.section-h{
+  font-family:var(--font-display);font-weight:700;
+  font-size:clamp(2rem,4vw,3.4rem);
+  letter-spacing:-.03em;line-height:1.08;
+}
+.section-h em{font-style:normal;color:var(--cyan)}
+
+/* ═══ DIVIDER ═══ */
+.divider{
+  height:1px;background:linear-gradient(90deg,transparent,var(--border2),transparent);
+  margin:0 5%;position:relative;z-index:1;
+}
+
+/* ═══ MARQUEE ═══ */
+.marquee-wrap{
+  padding:32px 0;overflow:hidden;
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  position:relative;z-index:1;
+}
+.marquee-track{
+  display:flex;gap:48px;width:max-content;
+  animation:marqueeScroll 22s linear infinite;
+}
+.marquee-wrap:hover .marquee-track{animation-play-state:paused}
+@keyframes marqueeScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee-item{
+  display:flex;align-items:center;gap:12px;
+  font-size:.8rem;color:var(--muted);white-space:nowrap;font-weight:500;
+  letter-spacing:.04em;text-transform:uppercase;
+}
+.marquee-item span{font-size:1.1rem}
+.marquee-sep{color:var(--border2);font-size:1.5rem}
+
+/* ═══ SERVICES ═══ */
+.services-section{padding:120px 5%}
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;margin-top:60px;
+}
+.srv{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:18px;padding:28px 24px;
+  transition:all .35s cubic-bezier(.23,1,.32,1);
+  cursor:default;position:relative;overflow:hidden;
+  group:true;
+}
+.srv::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 0%, rgba(0,180,255,.1) 0%, transparent 70%);
+  opacity:0;transition:opacity .35s;
+}
+.srv:hover{
+  border-color:rgba(0,180,255,.5);
+  transform:translateY(-6px) scale(1.01);
+  box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 60px rgba(0,180,255,.08);
+}
+.srv:hover::before{opacity:1}
+.srv-num{
+  font-family:var(--font-display);font-size:.65rem;
+  color:var(--muted);letter-spacing:.1em;margin-bottom:20px;
+}
+.srv-icon{
+  width:52px;height:52px;border-radius:14px;
+  background:linear-gradient(135deg,rgba(0,180,255,.1),rgba(123,94,255,.1));
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;margin-bottom:20px;
+  transition:transform .3s;
+}
+.srv:hover .srv-icon{transform:scale(1.1) rotate(-5deg)}
+.srv h3{
+  font-family:var(--font-display);font-weight:600;font-size:1rem;
+  margin-bottom:10px;letter-spacing:-.01em;
+}
+.srv p{font-size:.8rem;color:var(--text2);line-height:1.7}
+.srv-arrow{
+  display:inline-flex;align-items:center;gap:6px;
+  margin-top:20px;font-size:.75rem;color:var(--cyan);
+  opacity:0;transform:translateX(-8px);transition:all .3s;
+}
+.srv:hover .srv-arrow{opacity:1;transform:translateX(0)}
+
+/* ═══ TECH STACK ═══ */
+.tech-section{padding:80px 5%;background:var(--bg2)}
+.tech-grid{
+  display:flex;gap:10px;flex-wrap:wrap;margin-top:36px;
+}
+.tech-pill{
+  padding:8px 18px;border-radius:100px;
+  border:1px solid var(--border);background:var(--surface);
+  font-size:.78rem;color:var(--text2);
+  display:flex;align-items:center;gap:8px;
+  transition:all .2s;
+}
+.tech-pill:hover{border-color:var(--cyan);color:var(--cyan)}
+.tech-dot{width:6px;height:6px;border-radius:50%;background:var(--cyan)}
+
+/* ═══ PROCESS ═══ */
+.process-section{padding:120px 5%}
+.process-steps{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:0;margin-top:60px;position:relative;
+}
+.process-steps::before{
+  content:'';position:absolute;top:32px;left:12.5%;right:12.5%;height:1px;
+  background:linear-gradient(90deg,var(--cyan),var(--violet));z-index:0;
+}
+.step{text-align:center;position:relative;z-index:1;padding:0 20px}
+.step-num{
+  width:64px;height:64px;border-radius:50%;
+  background:var(--surface);border:2px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-weight:700;font-size:1.1rem;
+  color:var(--cyan);margin:0 auto 24px;
+  position:relative;transition:all .3s;
+}
+.step-num::before{
+  content:'';position:absolute;inset:-4px;border-radius:50%;
+  background:linear-gradient(135deg,var(--cyan),var(--violet));
+  z-index:-1;opacity:0;transition:opacity .3s;
+}
+.step:hover .step-num::before{opacity:1}
+.step:hover .step-num{background:var(--bg);color:#fff}
+.step h4{font-family:var(--font-display);font-weight:600;font-size:.95rem;margin-bottom:10px}
+.step p{font-size:.78rem;color:var(--text2);line-height:1.65}
+
+/* ═══ MONITOR / DASHBOARD ═══ */
+.monitor-section{padding:120px 5%;background:var(--bg2)}
+.monitor-layout{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+
+.dashboard-mock{
+  background:var(--surface);border:1px solid var(--border2);
+  border-radius:20px;overflow:hidden;
+  box-shadow:0 40px 100px rgba(0,0,0,.6);
+}
+.dash-topbar{
+  padding:14px 20px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:10px;
+  background:var(--surface2);
+}
+.dash-dots{display:flex;gap:6px}
+.dash-dot{width:10px;height:10px;border-radius:50%}
+.dash-dot.r{background:#FF5F57}.dash-dot.y{background:#FFBD2E}.dash-dot.g{background:#28CA41}
+.dash-title{font-size:.72rem;color:var(--muted);margin-left:8px;letter-spacing:.05em}
+.dash-live{
+  margin-left:auto;display:flex;align-items:center;gap:6px;
+  font-size:.65rem;color:var(--green);
+  padding:3px 10px;border-radius:100px;
+  background:rgba(0,255,178,.07);border:1px solid rgba(0,255,178,.2);
+}
+.dash-body{padding:20px;display:flex;flex-direction:column;gap:14px}
+.dash-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kpi{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:12px;padding:14px;
+}
+.kpi-l{font-size:.65rem;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em}
+.kpi-v{font-family:var(--font-display);font-weight:700;font-size:1.4rem}
+.kpi-v.c{color:var(--cyan)}.kpi-v.g{color:var(--green)}.kpi-v.vo{color:var(--violet2)}
+.kpi-d{font-size:.65rem;color:var(--green);margin-top:4px}
+
+.dash-chart-wrap{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:12px;padding:16px;
+}
+.dash-chart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.dch-title{font-size:.75rem;font-weight:600}
+.dch-period{font-size:.65rem;color:var(--muted)}
+.spark{height:56px;display:flex;align-items:flex-end;gap:3px}
+.sp-bar{
+  flex:1;border-radius:3px 3px 0 0;
+  background:linear-gradient(to top,var(--violet),var(--cyan));
+  transition:height .5s ease;
+  opacity:.7;
+}
+.sp-bar.active{opacity:1;box-shadow:0 0 8px rgba(0,180,255,.5)}
+
+.dash-alerts{display:flex;flex-direction:column;gap:8px}
+.alert-row{
+  display:flex;align-items:center;gap:12px;
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:10px;padding:10px 14px;
+  font-size:.75rem;
+}
+.alert-dot2{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.alert-dot2.green{background:var(--green)}.alert-dot2.cyan{background:var(--cyan)}.alert-dot2.gold{background:var(--gold)}
+.alert-text{color:var(--text2);flex:1}
+.alert-time{color:var(--muted);font-size:.65rem}
+
+/* Monitor right */
+.monitor-feats{list-style:none;display:flex;flex-direction:column;gap:0}
+.mf-item{
+  display:flex;gap:18px;padding:22px 0;
+  border-bottom:1px solid var(--border);
+}
+.mf-item:last-child{border-bottom:none}
+.mf-icon{
+  width:44px;height:44px;border-radius:12px;flex-shrink:0;
+  background:rgba(0,180,255,.07);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+}
+.mf-body h4{font-family:var(--font-display);font-weight:600;font-size:.92rem;margin-bottom:4px}
+.mf-body p{font-size:.8rem;color:var(--text2);line-height:1.6}
+
+/* ═══ PRICING ═══ */
+.pricing-section{padding:120px 5%}
+.pricing-toggle{
+  display:flex;align-items:center;gap:14px;margin:32px auto 0;width:fit-content;
+  font-size:.82rem;color:var(--text2);
+}
+.toggle-switch{
+  width:48px;height:26px;border-radius:100px;
+  background:var(--surface2);border:1px solid var(--border2);
+  position:relative;cursor:pointer;transition:background .3s;
+}
+.toggle-switch.on{background:linear-gradient(135deg,var(--violet),var(--cyan))}
+.toggle-knob{
+  width:20px;height:20px;border-radius:50%;background:#fff;
+  position:absolute;top:2px;left:3px;
+  transition:transform .3s cubic-bezier(.23,1,.32,1);
+}
+.toggle-switch.on .toggle-knob{transform:translateX(22px)}
+.save-badge{
+  padding:3px 10px;border-radius:100px;
+  background:rgba(0,255,178,.1);border:1px solid rgba(0,255,178,.25);
+  color:var(--green);font-size:.68rem;font-weight:600;
+}
+
+.pricing-grid2{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:16px;max-width:1000px;margin:48px auto 0;
+}
+.plan{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:20px;padding:36px;
+  position:relative;overflow:hidden;
+  transition:all .3s;
+}
+.plan.featured{
+  border-color:var(--cyan);
+  background:linear-gradient(160deg,var(--surface2),rgba(0,180,255,.05));
+  box-shadow:0 0 80px rgba(0,180,255,.12);
+}
+.plan:hover{transform:translateY(-6px)}
+.plan-ribbon{
+  position:absolute;top:-1px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(135deg,var(--cyan),var(--violet));
+  color:#fff;font-size:.65rem;font-weight:700;letter-spacing:.1em;
+  padding:5px 20px;border-radius:0 0 12px 12px;text-transform:uppercase;
+}
+.plan-tier{font-size:.65rem;text-transform:uppercase;letter-spacing:.15em;color:var(--muted);margin-bottom:14px;font-weight:600}
+.plan-price2{
+  font-family:var(--font-display);font-weight:700;
+  font-size:3.2rem;letter-spacing:-.04em;margin-bottom:4px;
+}
+.plan-price2 sup{font-size:1.2rem;vertical-align:super}
+.plan-price2 small{font-size:1rem;color:var(--text2);font-weight:400}
+.plan-tagline{font-size:.8rem;color:var(--text2);margin-bottom:28px;line-height:1.6}
+.plan-divider{height:1px;background:var(--border);margin-bottom:24px}
+.plan-feats{list-style:none;margin-bottom:32px;display:flex;flex-direction:column;gap:10px}
+.plan-feats li{display:flex;align-items:center;gap:10px;font-size:.82rem}
+.pf-check{color:var(--green);font-size:.85rem;flex-shrink:0}
+.pf-x{color:var(--muted);font-size:.85rem;flex-shrink:0}
+.plan-btn{
+  width:100%;padding:13px;border-radius:10px;
+  font-size:.88rem;font-weight:600;font-family:var(--font-body);cursor:pointer;
+  transition:all .25s;
+}
+.plan-btn.s{
+  background:linear-gradient(135deg,var(--cyan),var(--violet));
+  border:none;color:#fff;
+}
+.plan-btn.s:hover{box-shadow:0 0 30px rgba(0,180,255,.5);transform:translateY(-2px)}
+.plan-btn.o{background:transparent;border:1px solid var(--border2);color:var(--text)}
+.plan-btn.o:hover{border-color:var(--cyan);color:var(--cyan)}
+
+/* ═══ TESTIMONIALS ═══ */
+.testimonials-section{padding:100px 5%;background:var(--bg2)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.testi{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:18px;padding:28px;transition:all .3s;
+}
+.testi:hover{border-color:var(--border2);transform:translateY(-4px)}
+.testi-stars{color:#FFD700;font-size:.85rem;margin-bottom:16px;letter-spacing:2px}
+.testi-text{font-size:.85rem;color:var(--text2);line-height:1.75;margin-bottom:20px}
+.testi-author{display:flex;align-items:center;gap:12px}
+.testi-avatar{
+  width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg,var(--violet),var(--cyan));
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;flex-shrink:0;
+}
+.testi-name{font-size:.82rem;font-weight:600}
+.testi-role{font-size:.72rem;color:var(--muted)}
+
+/* ═══ FAQ ═══ */
+.faq-section{padding:100px 5%}
+.faq-list{max-width:720px;margin:48px auto 0;display:flex;flex-direction:column;gap:10px}
+.faq-item{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;overflow:hidden;transition:border-color .2s;
+}
+.faq-item.open{border-color:var(--border2)}
+.faq-q{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:20px 24px;cursor:pointer;gap:12px;
+}
+.faq-q span{font-size:.88rem;font-weight:600;line-height:1.4}
+.faq-icon{
+  width:28px;height:28px;border-radius:50%;
+  background:var(--surface2);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.85rem;flex-shrink:0;
+  transition:transform .3s,background .2s;
+}
+.faq-item.open .faq-icon{transform:rotate(45deg);background:var(--cyan);border-color:var(--cyan);color:#050A14}
+.faq-a{
+  max-height:0;overflow:hidden;
+  transition:max-height .35s cubic-bezier(.23,1,.32,1),padding .3s;
+  font-size:.82rem;color:var(--text2);line-height:1.75;
+  padding:0 24px;
+}
+.faq-item.open .faq-a{max-height:200px;padding:0 24px 20px}
+
+/* ═══ CTA FINAL ═══ */
+.cta-final{
+  margin:0 5% 120px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:28px;padding:80px;text-align:center;
+  position:relative;overflow:hidden;z-index:1;
+}
+.cta-final::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 30% 50%, rgba(123,94,255,.12) 0%, transparent 60%),
+             radial-gradient(ellipse at 70% 50%, rgba(0,180,255,.08) 0%, transparent 60%);
+}
+.cta-final::after{
+  content:'';position:absolute;
+  top:-1px;left:10%;right:10%;height:2px;
+  background:linear-gradient(90deg,transparent,var(--cyan),var(--violet),transparent);
+}
+.cta-final h2{
+  font-family:var(--font-display);font-weight:700;font-size:3rem;
+  letter-spacing:-.03em;margin-bottom:16px;position:relative;
+}
+.cta-final p{color:var(--text2);margin-bottom:36px;font-size:1rem;position:relative}
+.cta-final .btns{display:flex;gap:14px;justify-content:center;position:relative}
+
+/* ═══ FOOTER ═══ */
+footer{
+  background:var(--surface);
+  border-top:1px solid var(--border);
+  padding:72px 5% 32px;
+  position:relative;z-index:1;
+}
+.foot-top{
+  display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr 1.2fr;
+  gap:48px;margin-bottom:56px;
+}
+.foot-brand{max-width:280px}
+.foot-brand p{font-size:.82rem;color:var(--text2);margin-top:14px;line-height:1.75}
+.foot-social{display:flex;gap:8px;margin-top:22px}
+.soc{
+  width:36px;height:36px;border-radius:9px;
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--muted);text-decoration:none;font-size:.85rem;
+  transition:all .2s;
+}
+.soc:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(0,180,255,.07)}
+.foot-col h5{
+  font-family:var(--font-display);font-weight:600;font-size:.78rem;
+  text-transform:uppercase;letter-spacing:.1em;color:var(--text);margin-bottom:18px;
+}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.foot-col ul li a{color:var(--text2);text-decoration:none;font-size:.8rem;transition:color .2s}
+.foot-col ul li a:hover{color:var(--cyan)}
+
+/* Newsletter */
+.newsletter h5{font-family:var(--font-display);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.newsletter p{font-size:.75rem;color:var(--text2);margin-bottom:16px;line-height:1.6}
+.nl-form{display:flex;gap:8px}
+.nl-input{
+  flex:1;background:var(--surface2);border:1px solid var(--border);
+  border-radius:8px;padding:9px 14px;color:var(--text);
+  font-size:.8rem;font-family:var(--font-body);outline:none;
+  transition:border-color .2s;
+}
+.nl-input:focus{border-color:var(--cyan)}
+.nl-btn{
+  padding:9px 16px;background:var(--cyan);border:none;
+  border-radius:8px;color:#050A14;font-size:.8rem;
+  font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-body);
+  white-space:nowrap;
+}
+.nl-btn:hover{box-shadow:0 0 20px rgba(0,180,255,.5)}
+
+.foot-bottom{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-top:28px;border-top:1px solid var(--border);
+  font-size:.74rem;color:var(--muted);flex-wrap:wrap;gap:12px;
+}
+.foot-links{display:flex;gap:20px}
+.foot-links a{color:var(--muted);text-decoration:none;transition:color .2s}
+.foot-links a:hover{color:var(--cyan)}
+
+/* ═══ MODAL ═══ */
+.modal-bg{
+  position:fixed;inset:0;z-index:2000;
+  background:rgba(2,6,15,.92);backdrop-filter:blur(16px);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;transition:all .3s;
+  padding:20px;
+}
+.modal-bg.show{opacity:1;visibility:visible}
+.modal-box{
+  background:var(--surface);border:1px solid var(--border2);
+  border-radius:24px;padding:44px;width:100%;max-width:440px;
+  position:relative;
+  transform:scale(.95) translateY(16px);transition:all .35s cubic-bezier(.23,1,.32,1);
+}
+.modal-bg.show .modal-box{transform:scale(1) translateY(0)}
+.modal-box::before{
+  content:'';position:absolute;top:-1px;left:20%;right:20%;height:2px;
+  background:linear-gradient(90deg,transparent,var(--cyan),var(--violet),transparent);
+}
+.modal-x{
+  position:absolute;top:16px;right:16px;
+  width:30px;height:30px;border-radius:50%;
+  background:var(--surface2);border:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:all .2s;
+  font-family:var(--font-body);
+}
+.modal-x:hover{border-color:var(--cyan);color:var(--cyan)}
+.modal-title{font-family:var(--font-display);font-weight:700;font-size:1.6rem;margin-bottom:4px}
+.modal-sub{font-size:.82rem;color:var(--text2);margin-bottom:28px}
+.m-tabs{display:flex;gap:4px;background:var(--surface2);border-radius:10px;padding:4px;margin-bottom:28px}
+.m-tab{
+  flex:1;padding:8px;background:none;border:none;
+  color:var(--muted);font-size:.82rem;border-radius:7px;cursor:pointer;
+  font-family:var(--font-body);transition:all .2s;
+}
+.m-tab.active{background:var(--surface);color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.m-field{margin-bottom:14px}
+.m-label{display:block;font-size:.7rem;color:var(--muted);letter-spacing:.08em;margin-bottom:6px;text-transform:uppercase}
+.m-input{
+  width:100%;padding:12px 16px;
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:10px;color:var(--text);font-size:.88rem;
+  font-family:var(--font-body);outline:none;transition:border-color .2s;
+}
+.m-input:focus{border-color:var(--cyan)}
+.m-submit{
+  width:100%;padding:14px;margin-top:8px;
+  background:linear-gradient(135deg,var(--cyan),var(--violet));
+  border:none;border-radius:10px;color:#fff;
+  font-size:.9rem;font-weight:700;font-family:var(--font-body);cursor:pointer;
+  transition:all .25s;
+}
+.m-submit:hover{box-shadow:0 8px 32px rgba(0,180,255,.4);transform:translateY(-1px)}
+.m-footer-text{text-align:center;margin-top:14px;font-size:.72rem;color:var(--muted)}
+.m-footer-text a{color:var(--cyan);text-decoration:none}
+
+/* ═══ CHATBOT ═══ */
+.chat-fab{
+  position:fixed;bottom:28px;right:28px;z-index:1600;
+  width:60px;height:60px;border-radius:50%;
+  background:linear-gradient(135deg,var(--violet),var(--cyan));
+  border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;
+  box-shadow:0 8px 32px rgba(0,180,255,.4);
+  transition:all .3s cubic-bezier(.23,1,.32,1);
+}
+.chat-fab:hover{transform:scale(1.12);box-shadow:0 12px 48px rgba(0,180,255,.6)}
+.chat-fab .badge{
+  position:absolute;top:-3px;right:-3px;
+  width:18px;height:18px;border-radius:50%;
+  background:var(--green);border:2.5px solid var(--bg);
+  font-size:.6rem;color:#050A14;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+}
+
+.chat-win{
+  position:fixed;bottom:102px;right:28px;z-index:1590;
+  width:380px;height:540px;
+  background:var(--surface);border:1px solid var(--border2);
+  border-radius:22px;display:flex;flex-direction:column;
+  box-shadow:0 32px 100px rgba(0,0,0,.7),0 0 0 1px rgba(0,180,255,.05);
+  transform:scale(.88) translateY(30px);transform-origin:bottom right;
+  opacity:0;visibility:hidden;
+  transition:all .35s cubic-bezier(.34,1.56,.64,1);
+}
+.chat-win.open{opacity:1;visibility:visible;transform:scale(1) translateY(0)}
+
+.cw-head{
+  padding:18px 20px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:12px;flex-shrink:0;
+  background:var(--surface2);border-radius:22px 22px 0 0;
+}
+.cw-av{
+  width:42px;height:42px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--violet),var(--cyan));
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;
+  position:relative;
+}
+.cw-av::after{
+  content:'';position:absolute;bottom:1px;right:1px;
+  width:9px;height:9px;border-radius:50%;
+  background:var(--green);border:2px solid var(--surface2);
+}
+.cw-info{flex:1}
+.cw-name{font-family:var(--font-display);font-weight:600;font-size:.9rem}
+.cw-status{font-size:.68rem;color:var(--green);display:flex;align-items:center;gap:5px}
+.cw-x{background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.1rem;transition:color .2s}
+.cw-x:hover{color:var(--text)}
+
+.cw-msgs{
+  flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px;
+  scrollbar-width:thin;scrollbar-color:var(--border) transparent;
+}
+.cm{max-width:85%;display:flex;flex-direction:column;gap:3px}
+.cm.ai{align-self:flex-start}.cm.u{align-self:flex-end}
+.cm-bubble{padding:11px 14px;border-radius:16px;font-size:.81rem;line-height:1.6}
+.cm.ai .cm-bubble{background:var(--surface2);border:1px solid var(--border);border-bottom-left-radius:4px;color:var(--text)}
+.cm.u .cm-bubble{
+  background:linear-gradient(135deg,var(--violet),var(--cyan));
+  color:#fff;border-bottom-right-radius:4px;
+}
+.cm-t{font-size:.6rem;color:var(--muted);padding:0 4px}
+.cm.u .cm-t{text-align:right}
+
+.typing-ind{display:flex;gap:4px;padding:11px 14px;background:var(--surface2);border:1px solid var(--border);border-radius:16px;border-bottom-left-radius:4px;width:fit-content}
+.ti-dot{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:tiBounce 1.3s infinite}
+.ti-dot:nth-child(2){animation-delay:.15s}.ti-dot:nth-child(3){animation-delay:.3s}
+@keyframes tiBounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-7px)}}
+
+.cw-quick{padding:8px 14px;display:flex;gap:6px;flex-wrap:wrap;flex-shrink:0;border-top:1px solid var(--border)}
+.cq{
+  padding:5px 12px;border-radius:100px;
+  border:1px solid var(--border);background:transparent;
+  color:var(--text2);font-size:.7rem;cursor:pointer;transition:all .2s;
+  font-family:var(--font-body);
+}
+.cq:hover{border-color:var(--cyan);color:var(--cyan)}
+
+.cw-input-row{display:flex;gap:10px;padding:14px 18px;border-top:1px solid var(--border);flex-shrink:0}
+.cw-input{
+  flex:1;background:var(--surface2);border:1px solid var(--border);
+  border-radius:10px;padding:10px 14px;color:var(--text);
+  font-size:.83rem;font-family:var(--font-body);outline:none;
+  transition:border-color .2s;resize:none;
+}
+.cw-input:focus{border-color:var(--cyan)}
+.cw-send{
+  width:40px;height:40px;border-radius:10px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--violet),var(--cyan));
+  border:none;color:#fff;font-size:1rem;cursor:pointer;transition:all .2s;
+  display:flex;align-items:center;justify-content:center;
+}
+.cw-send:hover{box-shadow:0 0 20px rgba(0,180,255,.6);transform:scale(1.06)}
+
+/* Powered badge */
+.ai-powered{
+  text-align:center;padding:6px;
+  font-size:.62rem;color:var(--muted);border-top:1px solid var(--border);
+  flex-shrink:0;border-radius:0 0 22px 22px;
+  background:var(--surface2);
+}
+.ai-powered span{color:var(--cyan)}
+
+/* REVEAL */
+.r{opacity:0;transform:translateY(32px);transition:opacity .75s ease,transform .75s ease}
+.r.in{opacity:1;transform:translateY(0)}
+.r.delay1{transition-delay:.1s}.r.delay2{transition-delay:.2s}.r.delay3{transition-delay:.3s}.r.delay4{transition-delay:.4s}
+
+/* ═══ DB ADMIN PANEL ═══ */
+.db-panel{
+  position:fixed;bottom:28px;left:28px;z-index:1600;
+}
+.db-fab{
+  width:52px;height:52px;border-radius:14px;
+  background:var(--surface);border:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;cursor:pointer;transition:all .25s;
+  box-shadow:0 8px 24px rgba(0,0,0,.4);
+}
+.db-fab:hover{border-color:var(--cyan);box-shadow:0 0 20px rgba(0,180,255,.3);transform:scale(1.07)}
+.db-fab-label{
+  font-size:.6rem;color:var(--muted);text-align:center;
+  margin-top:4px;letter-spacing:.06em;text-transform:uppercase;
+}
+.db-window{
+  position:fixed;bottom:110px;left:28px;z-index:1590;
+  width:420px;max-height:580px;
+  background:var(--surface);border:1px solid var(--border2);
+  border-radius:20px;display:flex;flex-direction:column;
+  box-shadow:0 32px 80px rgba(0,0,0,.7);
+  transform:scale(.9) translateY(20px);transform-origin:bottom left;
+  opacity:0;visibility:hidden;
+  transition:all .3s cubic-bezier(.34,1.56,.64,1);
+  overflow:hidden;
+}
+.db-window.open{opacity:1;visibility:visible;transform:scale(1) translateY(0)}
+.db-head{
+  padding:16px 20px;border-bottom:1px solid var(--border);
+  background:var(--surface2);display:flex;align-items:center;gap:10px;flex-shrink:0;
+}
+.db-head-icon{font-size:1.1rem}
+.db-head-info{flex:1}
+.db-head-title{font-family:var(--font-display);font-weight:700;font-size:.88rem}
+.db-head-sub{font-size:.65rem;color:var(--muted)}
+.db-x{background:none;border:none;color:var(--muted);cursor:pointer;font-size:1rem;transition:color .2s}
+.db-x:hover{color:var(--text)}
+.db-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+  padding:14px 18px;border-bottom:1px solid var(--border);flex-shrink:0;
+}
+.db-stat{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;text-align:center}
+.db-stat-n{font-family:var(--font-display);font-weight:700;font-size:1.3rem;color:var(--cyan)}
+.db-stat-l{font-size:.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+.db-tabs{display:flex;gap:0;border-bottom:1px solid var(--border);flex-shrink:0}
+.db-tab{
+  flex:1;padding:10px;background:none;border:none;border-bottom:2px solid transparent;
+  color:var(--muted);font-size:.78rem;cursor:pointer;font-family:var(--font-body);
+  transition:all .2s;
+}
+.db-tab.active{color:var(--cyan);border-bottom-color:var(--cyan)}
+.db-body{flex:1;overflow-y:auto;padding:14px 18px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.db-user-card{
+  background:var(--surface2);border:1px solid var(--border);border-radius:12px;
+  padding:12px 16px;display:flex;align-items:center;gap:12px;
+  transition:border-color .2s;
+}
+.db-user-card:hover{border-color:var(--border2)}
+.db-avatar{
+  width:36px;height:36px;border-radius:10px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--violet),var(--cyan));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-weight:700;font-size:.85rem;color:#fff;
+}
+.db-user-info{flex:1;min-width:0}
+.db-user-name{font-size:.82rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.db-user-email{font-size:.7rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.db-user-date{font-size:.62rem;color:var(--muted);text-align:right;flex-shrink:0}
+.db-del{
+  width:26px;height:26px;border-radius:7px;flex-shrink:0;
+  background:rgba(255,80,80,.08);border:1px solid rgba(255,80,80,.2);
+  color:rgba(255,80,80,.7);font-size:.75rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:all .2s;
+}
+.db-del:hover{background:rgba(255,80,80,.18);border-color:rgba(255,80,80,.5);color:#ff5050}
+.db-empty{text-align:center;padding:32px 16px;color:var(--muted);font-size:.82rem}
+.db-empty-icon{font-size:2.5rem;margin-bottom:10px;opacity:.4}
+.db-add-form{padding:14px 18px;border-top:1px solid var(--border);flex-shrink:0;display:none}
+.db-add-form.visible{display:block}
+.db-add-title{font-size:.75rem;font-weight:600;margin-bottom:10px;color:var(--text2)}
+.db-field{margin-bottom:8px}
+.db-input{
+  width:100%;background:var(--surface2);border:1px solid var(--border);
+  border-radius:8px;padding:9px 12px;color:var(--text);
+  font-size:.8rem;font-family:var(--font-body);outline:none;transition:border-color .2s;
+}
+.db-input:focus{border-color:var(--cyan)}
+.db-add-row{display:flex;gap:8px;margin-top:8px}
+.db-btn{
+  flex:1;padding:9px;border-radius:8px;font-size:.78rem;font-weight:600;
+  font-family:var(--font-body);cursor:pointer;transition:all .2s;
+}
+.db-btn.primary{background:linear-gradient(135deg,var(--cyan),var(--violet));border:none;color:#fff}
+.db-btn.primary:hover{box-shadow:0 0 16px rgba(0,180,255,.4)}
+.db-btn.cancel{background:transparent;border:1px solid var(--border);color:var(--muted)}
+.db-btn.cancel:hover{border-color:var(--border2);color:var(--text)}
+.db-footer{padding:10px 18px;border-top:1px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:space-between}
+.db-footer-info{font-size:.62rem;color:var(--muted)}
+.db-footer-info span{color:var(--green)}
+.db-add-toggle{
+  padding:6px 14px;border-radius:8px;font-size:.72rem;font-weight:600;
+  background:rgba(0,180,255,.08);border:1px solid var(--border2);
+  color:var(--cyan);cursor:pointer;font-family:var(--font-body);transition:all .2s;
+}
+.db-add-toggle:hover{background:rgba(0,180,255,.15)}
+@media(max-width:768px){.db-window{width:calc(100vw - 40px);left:20px}}
+
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
+
+@media(max-width:1100px){
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .pricing-grid2{grid-template-columns:1fr 1fr}
+  .foot-top{grid-template-columns:1fr 1fr}
+  .float-card{display:none}
+}
+@media(max-width:768px){
+  .nav-center,.n-btn.ghost{display:none}
+  .monitor-layout{grid-template-columns:1fr}
+  .process-steps{grid-template-columns:1fr 1fr}
+  .testi-grid{grid-template-columns:1fr}
+  .services-grid{grid-template-columns:1fr}
+  .pricing-grid2{grid-template-columns:1fr}
+  .chat-win{width:calc(100vw - 40px);right:20px}
+  .cta-final{padding:48px 28px}
+  .cta-final h2{font-size:2rem}
+}
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div id="cur"><div id="cur-dot"></div></div>
+<canvas id="trailCanvas" style="position:fixed;inset:0;z-index:99998;pointer-events:none;opacity:.55"></canvas>
+
+<!-- Canvas Universe -->
+<canvas id="universe"></canvas>
+
+<!-- ═══ NAV ═══ -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <img src="data:image/png;base64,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" alt="Impulsa IA" style="height:40px;width:auto;object-fit:contain;filter:drop-shadow(0 0 8px rgba(0,180,255,.6))"/>
+    <span class="brand-name">Impulsa <em>IA</em></span>
+  </a>
+
+  <ul class="nav-center">
+    <li><a href="#inicio">Inicio</a></li>
+    <li class="has-mega" style="position:relative">
+      <a href="#servicios">Servicios ▾</a>
+      <div class="mega">
+        <a href="#servicios" class="mega-item"><div class="mega-icon">🎬</div><div class="mega-text"><span class="mega-title">Edición de Videos</span><span class="mega-desc">Contenido que convierte y engancha</span></div></a>
+        <a href="#servicios" class="mega-item"><div class="mega-icon">📢</div><div class="mega-text"><span class="mega-title">Publicidad Digital</span><span class="mega-desc">Meta, Google & TikTok Ads con IA</span></div></a>
+        <a href="#servicios" class="mega-item"><div class="mega-icon">📈</div><div class="mega-text"><span class="mega-title">Marketing Digital</span><span class="mega-desc">SEO, contenido y crecimiento orgánico</span></div></a>
+        <a href="#servicios" class="mega-item"><div class="mega-icon">🌐</div><div class="mega-text"><span class="mega-title">Diseño Web</span><span class="mega-desc">Sitios de alta conversión y UX premium</span></div></a>
+        <a href="#servicios" class="mega-item"><div class="mega-icon">💻</div><div class="mega-text"><span class="mega-title">Desarrollo de Software</span><span class="mega-desc">Apps y sistemas a medida</span></div></a>
+        <a href="#servicios" class="mega-item"><div class="mega-icon">🤖</div><div class="mega-text"><span class="mega-title">Agentes de Texto IA</span><span class="mega-desc">Automatización con IA generativa</span></div></a>
+        <a href="#servicios" class="mega-item"><div class="mega-icon">💬</div><div class="mega-text"><span class="mega-title">Chatbots</span><span class="mega-desc">Atención 24/7 totalmente autónoma</span></div></a>
+        <a href="#servicios" class="mega-item"><div class="mega-icon">⚡</div><div class="mega-text"><span class="mega-title">Implementación IA</span><span class="mega-desc">Transforma tus procesos internos</span></div></a>
+      </div>
+    </li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#monitoreo">Monitoreo</a></li>
+    <li><a href="#planes">Planes</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <button class="n-btn ghost" onclick="openModal()">Iniciar sesión</button>
+    <button class="n-btn solid" onclick="openModal()"><span>Comenzar gratis →</span></button>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="inicio">
+  <!-- Floating cards -->
+  <div class="float-card left r">
+    <div class="fc-label">Clientes activos</div>
+    <div class="fc-val">+247</div>
+    <div class="fc-sub">↑ 32% este mes</div>
+    <div class="fc-mini-bar"><div class="fc-mini-fill"></div></div>
+  </div>
+  <div class="float-card right r">
+    <div class="fc-label">Uptime garantizado</div>
+    <div class="fc-val">99.9%</div>
+    <div class="fc-sub">🟢 Todos los sistemas normales</div>
+  </div>
+
+  <div class="hero-eyebrow">
+    <span class="pulse"></span>
+    Plataforma #1 de IA para negocios en México
+  </div>
+
+  <h1>
+    <span class="h1-line h1-gradient">Tu negocio,</span>
+    <span class="h1-line h1-gradient">potenciado</span>
+    <span class="h1-line h1-ghost">por Inteligencia Artificial</span>
+  </h1>
+
+  <p class="hero-desc">
+    Transformamos pequeños negocios y empresas con servicios digitales de alto impacto.
+    Automatiza, escala y domina tu mercado con la tecnología que usan las grandes empresas globales.
+  </p>
+
+  <div class="hero-cta">
+    <button class="cta-primary" onclick="document.getElementById('servicios').scrollIntoView({behavior:'smooth'})">
+      Explorar servicios →
+    </button>
+    <button class="cta-secondary" onclick="openChatWindow()">
+      💬 Hablar con asesor IA
+    </button>
+  </div>
+
+  <div class="hero-metrics">
+    <div class="metric"><div class="metric-n">+247</div><div class="metric-l">Clientes activos</div></div>
+    <div class="metric"><div class="metric-n">24/7</div><div class="metric-l">Disponibilidad</div></div>
+    <div class="metric"><div class="metric-n">98%</div><div class="metric-l">Satisfacción</div></div>
+    <div class="metric"><div class="metric-n">3.4×</div><div class="metric-l">ROI promedio</div></div>
+    <div class="metric"><div class="metric-n">+8</div><div class="metric-l">Servicios IA</div></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item"><span>🤖</span> Inteligencia Artificial</div><div class="marquee-sep">·</div>
+    <div class="marquee-item"><span>📈</span> Marketing Digital</div><div class="marquee-sep">·</div>
+    <div class="marquee-item"><span>💬</span> Chatbots 24/7</div><div class="marquee-sep">·</div>
+    <div class="marquee-item"><span>🎬</span> Edición de Video</div><div class="marquee-sep">·</div>
+    <div class="marquee-item"><span>⚡</span> Automatización</div><div class="marquee-sep">·</div>
+    <div class="marquee-item"><span>🌐</span> Diseño Web</div><div class="marquee-sep">·</div>
+    <div class="marquee-item"><span>💻</span> Software a Medida</div><div class="marquee-sep">·</div>
+    <div class="marquee-item"><span>📢</span> Publicidad Digital</div><div class="marquee-sep">·</div>
+    <!-- duplicate for seamless loop -->
+    <div class="marquee-item"><span>🤖</span> Inteligencia Artificial</div><div class="marquee-sep">·</div>
+    <div class="marquee-item"><span>📈</span> Marketing Digital</div><div class="marquee-sep">·</div>
+    <div class="marquee-item"><span>💬</span> Chatbots 24/7</div><div class="marquee-sep">·</div>
+    <div class="marquee-item"><span>🎬</span> Edición de Video</div><div class="marquee-sep">·</div>
+    <div class="marquee-item"><span>⚡</span> Automatización</div><div class="marquee-sep">·</div>
+    <div class="marquee-item"><span>🌐</span> Diseño Web</div><div class="marquee-sep">·</div>
+    <div class="marquee-item"><span>💻</span> Software a Medida</div><div class="marquee-sep">·</div>
+    <div class="marquee-item"><span>📢</span> Publicidad Digital</div><div class="marquee-sep">·</div>
+  </div>
+</div>
+
+<!-- ═══ SERVICIOS ═══ -->
+<section class="services-section section" id="servicios">
+  <div class="r">
+    <div class="section-tag">Lo que hacemos</div>
+    <h2 class="section-h">8 servicios que <em>transforman</em><br>negocios reales</h2>
+  </div>
+  <div class="services-grid">
+    <div class="srv r delay1">
+      <div class="srv-num">01</div>
+      <div class="srv-icon">🎬</div>
+      <h3>Edición de Videos</h3>
+      <p>Reels, YouTube, TikTok y ads con edición profesional potenciada por IA. Contenido que para el scroll y genera ventas.</p>
+      <div class="srv-arrow">Ver más →</div>
+    </div>
+    <div class="srv r delay2">
+      <div class="srv-num">02</div>
+      <div class="srv-icon">📢</div>
+      <h3>Publicidad Digital</h3>
+      <p>Campañas en Meta, Google y TikTok Ads optimizadas con algoritmos de IA para el máximo retorno de inversión.</p>
+      <div class="srv-arrow">Ver más →</div>
+    </div>
+    <div class="srv r delay3">
+      <div class="srv-num">03</div>
+      <div class="srv-icon">📈</div>
+      <h3>Marketing Digital</h3>
+      <p>Estrategia completa: SEO, contenido orgánico, growth hacking y posicionamiento de marca en todos los canales.</p>
+      <div class="srv-arrow">Ver más →</div>
+    </div>
+    <div class="srv r delay4">
+      <div class="srv-num">04</div>
+      <div class="srv-icon">🌐</div>
+      <h3>Diseño de Páginas Web</h3>
+      <p>Sitios ultra rápidos, modernos y optimizados para conversión. Experiencia de usuario que convierte visitantes en clientes.</p>
+      <div class="srv-arrow">Ver más →</div>
+    </div>
+    <div class="srv r delay1">
+      <div class="srv-num">05</div>
+      <div class="srv-icon">💻</div>
+      <h3>Desarrollo de Software</h3>
+      <p>Aplicaciones a medida, APIs, automatizaciones y sistemas internos que eliminan procesos manuales y escalan tu operación.</p>
+      <div class="srv-arrow">Ver más →</div>
+    </div>
+    <div class="srv r delay2">
+      <div class="srv-num">06</div>
+      <div class="srv-icon">🤖</div>
+      <h3>Agentes de Texto IA</h3>
+      <p>Agentes autónomos que redactan, analizan, responden y generan contenido en piloto automático para tu negocio.</p>
+      <div class="srv-arrow">Ver más →</div>
+    </div>
+    <div class="srv r delay3">
+      <div class="srv-num">07</div>
+      <div class="srv-icon">💬</div>
+      <h3>Chatbots</h3>
+      <p>Asistentes virtuales entrenados con la información de tu empresa. Atienden, cotizan y convierten las 24 horas, los 7 días.</p>
+      <div class="srv-arrow">Ver más →</div>
+    </div>
+    <div class="srv r delay4">
+      <div class="srv-num">08</div>
+      <div class="srv-icon">⚡</div>
+      <h3>Implementación de IA</h3>
+      <p>Integramos inteligencia artificial directamente en tus procesos operativos para reducir costos hasta un 60% y eliminar errores.</p>
+      <div class="srv-arrow">Ver más →</div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<div class="tech-section section r">
+  <div class="section-tag">Tecnología que usamos</div>
+  <h3 style="font-family:var(--font-display);font-size:1.4rem;font-weight:700;margin-bottom:4px">Trabajamos con las herramientas líderes del mercado</h3>
+  <div class="tech-grid">
+    <div class="tech-pill"><span class="tech-dot"></span> Claude AI</div>
+    <div class="tech-pill"><span class="tech-dot"></span> OpenAI GPT-4</div>
+    <div class="tech-pill"><span class="tech-dot"></span> Meta Ads API</div>
+    <div class="tech-pill"><span class="tech-dot"></span> Google Analytics 4</div>
+    <div class="tech-pill"><span class="tech-dot"></span> Next.js</div>
+    <div class="tech-pill"><span class="tech-dot"></span> React</div>
+    <div class="tech-pill"><span class="tech-dot"></span> Node.js</div>
+    <div class="tech-pill"><span class="tech-dot"></span> Python</div>
+    <div class="tech-pill"><span class="tech-dot"></span> n8n Automation</div>
+    <div class="tech-pill"><span class="tech-dot"></span> Make.com</div>
+    <div class="tech-pill"><span class="tech-dot"></span> Zapier</div>
+    <div class="tech-pill"><span class="tech-dot"></span> AWS</div>
+    <div class="tech-pill"><span class="tech-dot"></span> Vercel</div>
+    <div class="tech-pill"><span class="tech-dot"></span> Supabase</div>
+    <div class="tech-pill"><span class="tech-dot"></span> Stripe</div>
+    <div class="tech-pill"><span class="tech-dot"></span> Shopify</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══ PROCESO ═══ -->
+<section class="process-section section" id="proceso">
+  <div class="r" style="text-align:center;max-width:600px;margin:0 auto 0">
+    <div class="section-tag" style="justify-content:center">Cómo trabajamos</div>
+    <h2 class="section-h">De la idea al resultado<br>en <em>4 pasos</em></h2>
+  </div>
+  <div class="process-steps r">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h4>Diagnóstico</h4>
+      <p>Analizamos tu negocio, competencia y oportunidades de crecimiento con IA para trazar la ruta óptima.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h4>Estrategia</h4>
+      <p>Diseñamos un plan personalizado con métricas claras, timelines y KPIs medibles desde el día uno.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h4>Ejecución</h4>
+      <p>Implementamos cada servicio con los estándares más altos, usando IA para optimizar en tiempo real.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <h4>Escalamiento</h4>
+      <p>Monitoreamos resultados 24/7 y escalamos lo que funciona para maximizar tu retorno de inversión.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ MONITOREO ═══ -->
+<section class="monitor-section section" id="monitoreo">
+  <div class="monitor-layout">
+    <!-- Dashboard visual -->
+    <div class="dashboard-mock r">
+      <div class="dash-topbar">
+        <div class="dash-dots"><div class="dash-dot r"></div><div class="dash-dot y"></div><div class="dash-dot g"></div></div>
+        <span class="dash-title">Panel de Cliente — Impulsa IA</span>
+        <div class="dash-live"><span class="pulse"></span> EN VIVO</div>
+      </div>
+      <div class="dash-body">
+        <div class="dash-kpis">
+          <div class="kpi"><div class="kpi-l">Visitas</div><div class="kpi-v c">14,832</div><div class="kpi-d">↑ 28% esta semana</div></div>
+          <div class="kpi"><div class="kpi-l">Conversiones</div><div class="kpi-v g">37.4%</div><div class="kpi-d">↑ 12% vs anterior</div></div>
+          <div class="kpi"><div class="kpi-l">ROI Campaña</div><div class="kpi-v vo">3.8×</div><div class="kpi-d">↑ 0.4 este mes</div></div>
+        </div>
+        <div class="dash-chart-wrap">
+          <div class="dash-chart-head">
+            <span class="dch-title">Tráfico por canal</span>
+            <span class="dch-period">Últimos 7 días</span>
+          </div>
+          <div class="spark">
+            <div class="sp-bar" style="height:55%"></div>
+            <div class="sp-bar" style="height:70%"></div>
+            <div class="sp-bar" style="height:48%"></div>
+            <div class="sp-bar" style="height:85%"></div>
+            <div class="sp-bar" style="height:62%"></div>
+            <div class="sp-bar active" style="height:100%"></div>
+            <div class="sp-bar" style="height:78%"></div>
+          </div>
+        </div>
+        <div class="dash-alerts">
+          <div class="alert-row"><div class="alert-dot2 green"></div><span class="alert-text">Campaña Meta Ads optimizada — CTR mejorado 18%</span><span class="alert-time">hace 2h</span></div>
+          <div class="alert-row"><div class="alert-dot2 cyan"></div><span class="alert-text">Nuevo video publicado — 4,200 vistas en 24h</span><span class="alert-time">hace 5h</span></div>
+          <div class="alert-row"><div class="alert-dot2 gold"></div><span class="alert-text">Reporte semanal listo para revisar</span><span class="alert-time">hoy</span></div>
+        </div>
+      </div>
+    </div>
+    <!-- Right text -->
+    <div class="r delay2">
+      <div class="section-tag">Seguimiento 24/7</div>
+      <h2 class="section-h">Monitoreo en <em>tiempo real</em> para tu negocio</h2>
+      <p style="color:var(--text2);margin:18px 0 32px;font-size:.9rem;line-height:1.8">
+        Olvídate de los reportes mensuales. Con Impulsa IA tienes visibilidad total de tu negocio
+        en cualquier momento, desde cualquier dispositivo.
+      </p>
+      <ul class="monitor-feats">
+        <li class="mf-item"><div class="mf-icon">📊</div><div class="mf-body"><h4>Dashboard personalizado</h4><p>Métricas de tus campañas, proyectos y rendimiento actualizadas en tiempo real. Sin demoras, sin excusas.</p></div></li>
+        <li class="mf-item"><div class="mf-icon">🔔</div><div class="mf-body"><h4>Alertas inteligentes</h4><p>La IA detecta anomalías y oportunidades automáticamente y te notifica antes de que se conviertan en problemas.</p></div></li>
+        <li class="mf-item"><div class="mf-icon">🧑‍💼</div><div class="mf-body"><h4>Asesor dedicado tú a tú</h4><p>Un experto real disponible para ti. No un bot, no un ticket. Una persona que conoce tu negocio de principio a fin.</p></div></li>
+        <li class="mf-item"><div class="mf-icon">📑</div><div class="mf-body"><h4>Reportes ejecutivos semanales</h4><p>Resúmenes claros y accionables cada semana para que tomes decisiones basadas en datos, no en suposiciones.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ PLANES ═══ -->
+<section class="pricing-section section" id="planes">
+  <div style="text-align:center" class="r">
+    <div class="section-tag" style="justify-content:center">Planes y precios</div>
+    <h2 class="section-h">Inversión que genera <em>retorno real</em></h2>
+    <p style="color:var(--text2);margin-top:14px;font-size:.9rem">Sin contratos forzosos. Cancela cuando quieras.</p>
+    <div class="pricing-toggle">
+      Mensual
+      <div class="toggle-switch" id="pricingToggle" onclick="togglePricing()">
+        <div class="toggle-knob"></div>
+      </div>
+      Anual <span class="save-badge">Ahorra 20%</span>
+    </div>
+  </div>
+  <div class="pricing-grid2 r">
+    <!-- Starter -->
+    <div class="plan">
+      <div class="plan-tier">Starter</div>
+      <div class="plan-price2"><sup>$</sup><span class="p-val" data-m="2499" data-y="1999">2,499</span><small>/mes</small></div>
+      <p class="plan-tagline">Para emprendedores y negocios que quieren dar el primer paso con IA sin arriesgar todo.</p>
+      <div class="plan-divider"></div>
+      <ul class="plan-feats">
+        <li><span class="pf-check">✓</span> 1 Chatbot personalizado</li>
+        <li><span class="pf-check">✓</span> Diseño de página web</li>
+        <li><span class="pf-check">✓</span> Marketing orgánico básico</li>
+        <li><span class="pf-check">✓</span> 4 videos editados/mes</li>
+        <li><span class="pf-check">✓</span> Panel de monitoreo</li>
+        <li><span class="pf-check">✓</span> Soporte 24/7 por chat</li>
+        <li><span class="pf-x">✗</span> Campañas Paid Media</li>
+        <li><span class="pf-x">✗</span> Agentes IA avanzados</li>
+        <li><span class="pf-x">✗</span> Asesor dedicado</li>
+      </ul>
+      <button class="plan-btn o" onclick="openChatWindow()">Comenzar ahora</button>
+    </div>
+    <!-- Growth (featured) -->
+    <div class="plan featured">
+      <div class="plan-ribbon">MÁS POPULAR</div>
+      <div class="plan-tier" style="margin-top:20px">Growth</div>
+      <div class="plan-price2"><sup>$</sup><span class="p-val" data-m="7999" data-y="6399">7,999</span><small>/mes</small></div>
+      <p class="plan-tagline">Para negocios en crecimiento que necesitan resultados medibles y atención personalizada.</p>
+      <div class="plan-divider"></div>
+      <ul class="plan-feats">
+        <li><span class="pf-check">✓</span> Todo lo de Starter</li>
+        <li><span class="pf-check">✓</span> Campañas Meta & Google Ads</li>
+        <li><span class="pf-check">✓</span> 2 Agentes IA personalizados</li>
+        <li><span class="pf-check">✓</span> Videos ilimitados</li>
+        <li><span class="pf-check">✓</span> SEO avanzado</li>
+        <li><span class="pf-check">✓</span> Asesor dedicado</li>
+        <li><span class="pf-check">✓</span> Reportes semanales</li>
+        <li><span class="pf-check">✓</span> Onboarding express 48h</li>
+        <li><span class="pf-x">✗</span> Desarrollo de software</li>
+      </ul>
+      <button class="plan-btn s" onclick="openChatWindow()">Quiero este plan →</button>
+    </div>
+    <!-- Enterprise -->
+    <div class="plan">
+      <div class="plan-tier">Enterprise</div>
+      <div class="plan-price2" style="font-size:2rem">Personalizado</div>
+      <p class="plan-tagline">Para empresas que necesitan una solución completa, escalable y con SLA garantizado.</p>
+      <div class="plan-divider"></div>
+      <ul class="plan-feats">
+        <li><span class="pf-check">✓</span> Todo lo de Growth</li>
+        <li><span class="pf-check">✓</span> Desarrollo de software a medida</li>
+        <li><span class="pf-check">✓</span> Implementación IA interna completa</li>
+        <li><span class="pf-check">✓</span> Integración de sistemas existentes</li>
+        <li><span class="pf-check">✓</span> SLA 99.9% garantizado</li>
+        <li><span class="pf-check">✓</span> Equipo dedicado multi-disciplinar</li>
+        <li><span class="pf-check">✓</span> Acceso API personalizado</li>
+        <li><span class="pf-check">✓</span> Capacitación del equipo interno</li>
+        <li><span class="pf-check">✓</span> Reuniones ejecutivas mensuales</li>
+      </ul>
+      <button class="plan-btn o" onclick="openChatWindow()">Hablar con ventas</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section class="testimonials-section section" id="casos">
+  <div style="text-align:center" class="r">
+    <div class="section-tag" style="justify-content:center">Casos de éxito</div>
+    <h2 class="section-h">Lo que dicen<br>nuestros <em>clientes</em></h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi r delay1">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Implementamos un chatbot con Impulsa IA y en 3 meses redujimos el 70% de las consultas manuales. Nuestro equipo ahora se enfoca en lo que importa. El ROI fue increíble."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👨‍💼</div>
+        <div><div class="testi-name">Carlos Mendoza</div><div class="testi-role">CEO — Distribuidora Norte MX</div></div>
+      </div>
+    </div>
+    <div class="testi r delay2">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Las campañas de publicidad digital con IA literalmente triplicaron mis ventas en 45 días. Llevaba años gastando en ads sin resultados. Impulsa IA cambió todo."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👩‍🦱</div>
+        <div><div class="testi-name">Mariana Reyes</div><div class="testi-role">Fundadora — Boutique Lumière</div></div>
+      </div>
+    </div>
+    <div class="testi r delay3">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"El dashboard de monitoreo es lo mejor. Puedo ver en tiempo real cómo va mi negocio desde el celular. Mi asesor me contacta antes de que yo me dé cuenta de un problema."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👨‍💻</div>
+        <div><div class="testi-name">Roberto Salinas</div><div class="testi-role">Director — TechSol Guadalajara</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FAQ ═══ -->
+<section class="faq-section section" id="faq">
+  <div style="text-align:center" class="r">
+    <div class="section-tag" style="justify-content:center">Preguntas frecuentes</div>
+    <h2 class="section-h">Todo lo que quieres<br><em>saber</em></h2>
+  </div>
+  <div class="faq-list r">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)"><span>¿Cuánto tiempo tarda en verse resultados?</span><div class="faq-icon">+</div></div>
+      <div class="faq-a">Dependiendo del servicio, los primeros resultados medibles se ven entre 2 y 8 semanas. Las campañas de publicidad digital suelen mostrar mejoras en 2 semanas. El SEO toma 3–6 meses para resultados orgánicos sostenibles.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)"><span>¿Necesito conocimientos técnicos para usar los servicios?</span><div class="faq-icon">+</div></div>
+      <div class="faq-a">Para nada. Nos encargamos de todo: configuración, implementación y mantenimiento. Tú solo necesitas darnos la información de tu negocio y nosotros hacemos el resto. Tu panel es intuitivo y no requiere conocimientos técnicos.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)"><span>¿Puedo cancelar mi plan en cualquier momento?</span><div class="faq-icon">+</div></div>
+      <div class="faq-a">Sí. No manejamos contratos de permanencia forzosa. Puedes pausar o cancelar tu plan con 30 días de anticipación. Queremos que te quedes porque los resultados lo valen, no por un contrato.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)"><span>¿Cómo funciona el chatbot con IA?</span><div class="faq-icon">+</div></div>
+      <div class="faq-a">Lo entrenamos con toda la información de tu negocio: productos, servicios, precios, políticas y FAQs. El chatbot aprende y responde de manera natural como un empleado experto. Se integra en tu web, WhatsApp, Instagram y más canales.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)"><span>¿Los servicios aplican para cualquier tipo de negocio?</span><div class="faq-icon">+</div></div>
+      <div class="faq-a">Sí. Hemos trabajado con restaurantes, tiendas físicas, ecommerce, despachos profesionales, clínicas, constructoras, agencias y más. La IA se adapta a cualquier industria y tamaño de negocio.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)"><span>¿Qué pasa si no veo resultados?</span><div class="faq-icon">+</div></div>
+      <div class="faq-a">Tenemos un proceso de diagnóstico y ajuste continuo. Si en los primeros 60 días no hay resultados medibles conforme a los KPIs acordados, revisamos la estrategia completa sin costo adicional y hacemos los ajustes necesarios.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA FINAL ═══ -->
+<div class="cta-final r">
+  <h2>¿Listo para <span style="background:linear-gradient(135deg,var(--cyan),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">impulsar</span> tu negocio?</h2>
+  <p>La primera consulta es gratis. Sin compromisos. Solo resultados.</p>
+  <div class="btns">
+    <button class="cta-primary" onclick="openChatWindow()">Solicitar consulta gratis →</button>
+    <button class="cta-secondary" onclick="openModal()">Crear mi cuenta</button>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="foot-top">
+    <div class="foot-brand">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">
+  <img src="data:image/png;base64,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" alt="Impulsa IA" style="height:34px;width:auto;object-fit:contain;filter:drop-shadow(0 0 6px rgba(0,180,255,.5))"/>
+  <div class="brand-name" style="font-size:1.2rem">Impulsa <em style="color:var(--cyan);font-style:normal">IA</em></div>
+</div>
+      <p>Transformamos negocios con inteligencia artificial. Servicios digitales premium para empresas y emprendedores que quieren crecer sin límites.</p>
+      <div class="foot-social">
+        <a href="#" class="soc" title="Facebook">f</a>
+        <a href="#" class="soc" title="Instagram">📷</a>
+        <a href="#" class="soc" title="TikTok">♪</a>
+        <a href="#" class="soc" title="LinkedIn">in</a>
+        <a href="#" class="soc" title="YouTube">▶</a>
+        <a href="#" class="soc" title="X / Twitter">✕</a>
+        <a href="https://wa.me/524432243728" target="_blank" class="soc" title="WhatsApp">💬</a>
+      </div>
+    </div>
+    <div class="foot-col">
+      <h5>Servicios</h5>
+      <ul>
+        <li><a href="#servicios">Edición de Videos</a></li>
+        <li><a href="#servicios">Publicidad Digital</a></li>
+        <li><a href="#servicios">Marketing Digital</a></li>
+        <li><a href="#servicios">Diseño Web</a></li>
+        <li><a href="#servicios">Desarrollo de Software</a></li>
+        <li><a href="#servicios">Agentes IA</a></li>
+        <li><a href="#servicios">Chatbots</a></li>
+        <li><a href="#servicios">Implementación IA</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h5>Empresa</h5>
+      <ul>
+        <li><a href="#">Quiénes somos</a></li>
+        <li><a href="#">Casos de éxito</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Prensa</a></li>
+        <li><a href="#">Afiliados</a></li>
+        <li><a href="#">Trabaja con nosotros</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h5>Soporte</h5>
+      <ul>
+        <li><a href="mailto:coronac668@gmail.com">coronac668@gmail.com</a></li>
+        <li><a href="https://wa.me/524432243728" target="_blank">WhatsApp: 4432243728</a></li>
+        <li><a href="#">Centro de ayuda</a></li>
+        <li><a href="#">Política de Privacidad</a></li>
+        <li><a href="#">Términos de Servicio</a></li>
+        <li><a href="#">Aviso de Cookies</a></li>
+        <li><a href="#">Reembolsos</a></li>
+        <li><a href="#">Contacto</a></li>
+      </ul>
+    </div>
+    <div class="newsletter foot-col">
+      <h5>Newsletter</h5>
+      <p>Recibe tips de IA para negocios, actualizaciones y ofertas exclusivas cada semana.</p>
+      <div class="nl-form">
+        <input class="nl-input" type="email" placeholder="tu@correo.com"/>
+        <button class="nl-btn">→</button>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2025 Impulsa IA. Todos los derechos reservados.</span>
+    <div class="foot-links">
+      <a href="#">Privacidad</a><a href="#">Términos</a><a href="#">Cookies</a><a href="#">Sitemap</a>
+    </div>
+    <span>Hecho con ⚡ en México 🇲🇽</span>
+  </div>
+</footer>
+
+<!-- ═══ LOGIN MODAL ═══ -->
+<div class="modal-bg" id="modalBg" onclick="closeModalOutside(event)">
+  <div class="modal-box">
+    <button class="modal-x" onclick="closeModal()">✕</button>
+    <div class="modal-title">Bienvenido</div>
+    <div class="modal-sub">Accede a tu panel de monitoreo personalizado.</div>
+    <div class="m-tabs">
+      <button class="m-tab active" onclick="switchMTab(this,'login')">Iniciar sesión</button>
+      <button class="m-tab" onclick="switchMTab(this,'signup')">Crear cuenta</button>
+    </div>
+    <div id="f-login">
+      <div class="m-field"><label class="m-label">Correo electrónico</label><input class="m-input" type="email" placeholder="tu@correo.com"/></div>
+      <div class="m-field"><label class="m-label">Contraseña</label><input class="m-input" type="password" placeholder="••••••••"/></div>
+      <button class="m-submit" onclick="closeModal()">Entrar al panel →</button>
+      <div class="m-footer-text"><a href="#">¿Olvidaste tu contraseña?</a></div>
+    </div>
+    <div id="f-signup" style="display:none">
+      <div class="m-field"><label class="m-label">Nombre completo</label><input class="m-input" type="text" placeholder="Tu nombre"/></div>
+      <div class="m-field"><label class="m-label">Correo electrónico</label><input class="m-input" type="email" placeholder="tu@correo.com"/></div>
+      <div class="m-field"><label class="m-label">Empresa / Negocio</label><input class="m-input" type="text" placeholder="Nombre de tu negocio"/></div>
+      <div class="m-field"><label class="m-label">Contraseña</label><input class="m-input" type="password" placeholder="Mínimo 8 caracteres"/></div>
+      <button class="m-submit" onclick="closeModal()">Crear cuenta gratis →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CHATBOT POWERED BY CLAUDE ═══ -->
+<button class="chat-fab" id="chatFab" onclick="toggleChat()" title="Asesor IA">
+  <span id="chatFabIcon">💬</span>
+  <span class="badge" id="chatBadge">1</span>
+</button>
+
+<div class="chat-win" id="chatWin">
+  <div class="cw-head">
+    <div class="cw-av">🤖</div>
+    <div class="cw-info">
+      <div class="cw-name">Axia — Asesora IA</div>
+      <div class="cw-status"><span class="pulse"></span> En línea · Responde al instante</div>
+    </div>
+    <button class="cw-x" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="cw-msgs" id="cwMsgs">
+    <div class="cm ai">
+      <div class="cm-bubble">¡Hola! 👋 Soy <strong>Axia</strong>, la asesora de IA de <strong>Impulsa IA</strong>.<br><br>Estoy aquí para ayudarte a encontrar el servicio ideal para hacer crecer tu negocio. ¿Cómo puedo ayudarte hoy?</div>
+      <div class="cm-t">Ahora</div>
+    </div>
+  </div>
+  <div class="cw-quick" id="cwQuick">
+    <button class="cq" onclick="qReply('💰 Quiero una cotización')">💰 Cotizar</button>
+    <button class="cq" onclick="qReply('🤖 ¿Qué es un chatbot con IA?')">🤖 Chatbots</button>
+    <button class="cq" onclick="qReply('📈 Ver los planes y precios')">📈 Planes</button>
+    <button class="cq" onclick="qReply('📞 Quiero hablar con un asesor')">📞 Asesor humano</button>
+  </div>
+  <div class="cw-input-row">
+    <input class="cw-input" id="cwInput" placeholder="Escribe aquí tu pregunta..." onkeypress="cwKey(event)"/>
+    <button class="cw-send" onclick="cwSend()">➤</button>
+  </div>
+  <div class="ai-powered">Powered by <span>Claude AI</span> — Impulsa IA © 2025</div>
+</div>
+
+<!-- ═══ DB ADMIN PANEL ═══ -->
+<div class="db-panel">
+  <div class="db-fab" onclick="toggleDB()" title="Base de datos de usuarios">🗄️</div>
+  <div class="db-fab-label">BD Usuarios</div>
+</div>
+
+<div class="db-window" id="dbWindow">
+  <div class="db-head">
+    <div class="db-head-icon">🗄️</div>
+    <div class="db-head-info">
+      <div class="db-head-title">Base de Datos — Impulsa IA</div>
+      <div class="db-head-sub">IndexedDB local · Hasta 5 GB</div>
+    </div>
+    <button class="db-x" onclick="toggleDB()">✕</button>
+  </div>
+  <div class="db-stats">
+    <div class="db-stat"><div class="db-stat-n" id="dbCountTotal">0</div><div class="db-stat-l">Usuarios</div></div>
+    <div class="db-stat"><div class="db-stat-n" id="dbCountHoy">0</div><div class="db-stat-l">Hoy</div></div>
+    <div class="db-stat"><div class="db-stat-n" id="dbStorage">—</div><div class="db-stat-l">Almac.</div></div>
+  </div>
+  <div class="db-tabs">
+    <button class="db-tab active" onclick="switchDbTab(this,'users')">👥 Usuarios</button>
+    <button class="db-tab" onclick="switchDbTab(this,'search')">🔍 Buscar</button>
+  </div>
+  <!-- Users tab -->
+  <div class="db-body" id="dbUsersBody"></div>
+  <!-- Search tab -->
+  <div class="db-body" id="dbSearchBody" style="display:none">
+    <input class="db-input" id="dbSearchInput" placeholder="Buscar por nombre o correo..." oninput="dbSearch(this.value)"/>
+    <div id="dbSearchResults"></div>
+  </div>
+  <!-- Add form -->
+  <div class="db-add-form" id="dbAddForm">
+    <div class="db-add-title">+ Agregar usuario manualmente</div>
+    <div class="db-field"><input class="db-input" id="dbAddName" placeholder="Nombre completo"/></div>
+    <div class="db-field"><input class="db-input" id="dbAddEmail" type="email" placeholder="Correo electrónico"/></div>
+    <div class="db-field"><input class="db-input" id="dbAddPass" type="password" placeholder="Contraseña"/></div>
+    <div class="db-add-row">
+      <button class="db-btn primary" onclick="dbAddUser()">Guardar</button>
+      <button class="db-btn cancel" onclick="toggleAddForm()">Cancelar</button>
+    </div>
+  </div>
+  <div class="db-footer">
+    <div class="db-footer-info">Motor: <span>IndexedDB</span> · Cap. máx: <span>5 GB</span></div>
+    <button class="db-add-toggle" onclick="toggleAddForm()">+ Nuevo usuario</button>
+  </div>
+</div>
+
+<script>
+/* ═══ INDEXEDDB — Base de Datos de Usuarios ═══ */
+const DB_NAME='ImpulsaIA_DB', DB_VERSION=1, STORE='usuarios';
+let db=null;
+
+function openDB(){
+  return new Promise((res,rej)=>{
+    const req=indexedDB.open(DB_NAME,DB_VERSION);
+    req.onupgradeneeded=e=>{
+      const d=e.target.result;
+      if(!d.objectStoreNames.contains(STORE)){
+        const store=d.createObjectStore(STORE,{keyPath:'id',autoIncrement:true});
+        store.createIndex('email','email',{unique:true});
+        store.createIndex('nombre','nombre',{unique:false});
+        store.createIndex('fecha','fecha',{unique:false});
+      }
+    };
+    req.onsuccess=e=>{db=e.target.result;res(db)};
+    req.onerror=e=>rej(e);
+  });
+}
+
+function dbTx(mode='readonly'){return db.transaction(STORE,mode).objectStore(STORE)}
+
+function dbGetAll(){
+  return new Promise((res,rej)=>{
+    const req=dbTx().getAll();
+    req.onsuccess=e=>res(e.target.result);
+    req.onerror=e=>rej(e);
+  });
+}
+
+function dbInsert(user){
+  return new Promise((res,rej)=>{
+    const req=dbTx('readwrite').add(user);
+    req.onsuccess=e=>res(e.target.result);
+    req.onerror=e=>rej(e);
+  });
+}
+
+function dbDelete(id){
+  return new Promise((res,rej)=>{
+    const req=dbTx('readwrite').delete(id);
+    req.onsuccess=()=>res();
+    req.onerror=e=>rej(e);
+  });
+}
+
+// Hash simple de contraseña (para demo; en producción usar bcrypt server-side)
+async function hashPass(pass){
+  const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(pass));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+async function dbAddUser(){
+  const name=document.getElementById('dbAddName').value.trim();
+  const email=document.getElementById('dbAddEmail').value.trim();
+  const pass=document.getElementById('dbAddPass').value;
+  if(!name||!email||!pass){showDBToast('Completa todos los campos','warn');return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showDBToast('Correo inválido','warn');return}
+  try{
+    const hashed=await hashPass(pass);
+    await dbInsert({nombre:name,email,password:hashed,fecha:new Date().toISOString(),activo:true});
+    document.getElementById('dbAddName').value='';
+    document.getElementById('dbAddEmail').value='';
+    document.getElementById('dbAddPass').value='';
+    document.getElementById('dbAddForm').classList.remove('visible');
+    await renderUsers();showDBToast('✓ Usuario guardado','ok');
+  }catch(e){
+    if(e.target&&e.target.error&&e.target.error.name==='ConstraintError')showDBToast('Ese correo ya existe','warn');
+    else showDBToast('Error al guardar','err');
+  }
+}
+
+function fmtDate(iso){
+  const d=new Date(iso);
+  return d.toLocaleDateString('es-MX',{day:'2-digit',month:'short',year:'numeric'});
+}
+
+function isToday(iso){
+  const d=new Date(iso),n=new Date();
+  return d.getDate()===n.getDate()&&d.getMonth()===n.getMonth()&&d.getFullYear()===n.getFullYear();
+}
+
+function userCardHTML(u){
+  const initials=u.nombre.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+  return `<div class="db-user-card" id="ucard-${u.id}">
+    <div class="db-avatar">${initials}</div>
+    <div class="db-user-info">
+      <div class="db-user-name">${u.nombre}</div>
+      <div class="db-user-email">${u.email}</div>
+    </div>
+    <div class="db-user-date">${fmtDate(u.fecha)}</div>
+    <button class="db-del" onclick="confirmDelete(${u.id},'${u.nombre.replace(/'/g,"\\'")}')">✕</button>
+  </div>`;
+}
+
+async function renderUsers(){
+  const users=await dbGetAll();
+  const body=document.getElementById('dbUsersBody');
+  document.getElementById('dbCountTotal').textContent=users.length;
+  document.getElementById('dbCountHoy').textContent=users.filter(u=>isToday(u.fecha)).length;
+  // Storage estimate
+  if(navigator.storage&&navigator.storage.estimate){
+    const {usage,quota}=await navigator.storage.estimate();
+    const usedMB=(usage/1024/1024).toFixed(1);
+    document.getElementById('dbStorage').textContent=usedMB+'MB';
+  }
+  if(users.length===0){
+    body.innerHTML=`<div class="db-empty"><div class="db-empty-icon">👥</div>No hay usuarios registrados aún.<br>Agrega el primero con el botón de abajo.</div>`;
+    return;
+  }
+  body.innerHTML=users.slice().reverse().map(userCardHTML).join('');
+}
+
+async function confirmDelete(id,name){
+  if(!confirm(`¿Eliminar a "${name}" de la base de datos?`))return;
+  await dbDelete(id);
+  await renderUsers();
+  showDBToast('Usuario eliminado','ok');
+}
+
+async function dbSearch(q){
+  const results=document.getElementById('dbSearchResults');
+  if(!q.trim()){results.innerHTML='';return}
+  const all=await dbGetAll();
+  const match=all.filter(u=>
+    u.nombre.toLowerCase().includes(q.toLowerCase())||
+    u.email.toLowerCase().includes(q.toLowerCase())
+  );
+  results.innerHTML=match.length
+    ? match.map(userCardHTML).join('')
+    : `<div class="db-empty"><div class="db-empty-icon">🔍</div>Sin resultados para "${q}"</div>`;
+}
+
+function switchDbTab(btn,tab){
+  document.querySelectorAll('.db-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('dbUsersBody').style.display=tab==='users'?'flex':'none';
+  document.getElementById('dbSearchBody').style.display=tab==='search'?'flex':'none';
+}
+
+function toggleAddForm(){
+  document.getElementById('dbAddForm').classList.toggle('visible');
+}
+
+let dbOpen=false;
+function toggleDB(){
+  dbOpen=!dbOpen;
+  document.getElementById('dbWindow').classList.toggle('open',dbOpen);
+  if(dbOpen)renderUsers();
+}
+
+// Toast
+function showDBToast(msg,type='ok'){
+  const existing=document.getElementById('dbToast');
+  if(existing)existing.remove();
+  const t=document.createElement('div');
+  t.id='dbToast';
+  const color=type==='ok'?'var(--green)':type==='warn'?'var(--gold)':'#ff5050';
+  t.style.cssText=`position:fixed;bottom:110px;left:28px;z-index:9000;
+    padding:10px 18px;border-radius:10px;font-size:.78rem;font-weight:600;
+    background:var(--surface);border:1px solid ${color};color:${color};
+    box-shadow:0 8px 24px rgba(0,0,0,.5);animation:fadeUp .3s ease both`;
+  t.textContent=msg;
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(),2500);
+}
+
+// Hook modal login/signup to save users in DB
+const origMSubmit=document.querySelectorAll('.m-submit');
+origMSubmit.forEach(btn=>{
+  btn.addEventListener('click',async function(e){
+    e.stopPropagation();
+    // If signup tab is active
+    const signupActive=document.getElementById('f-signup').style.display!=='none';
+    if(signupActive){
+      const name=document.querySelector('#f-signup .m-input[type="text"]')?.value?.trim();
+      const email=document.querySelector('#f-signup .m-input[type="email"]')?.value?.trim();
+      const pass=document.querySelector('#f-signup .m-input[type="password"]')?.value;
+      if(name&&email&&pass){
+        try{
+          const hashed=await hashPass(pass);
+          await dbInsert({nombre:name,email,password:hashed,fecha:new Date().toISOString(),activo:true});
+          showDBToast('✓ Cuenta creada y guardada','ok');
+        }catch(err){/* silent */}
+      }
+    }
+    closeModal();
+  });
+});
+
+// Init DB on load
+openDB().then(()=>{console.log('ImpulsaIA DB ready')}).catch(console.error);
+</script>
+
+<script>
+const curEl=document.getElementById('cur');
+let mx=0,my=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  curEl.style.transform=`translate(${mx}px,${my}px)`;
+});
+
+// Glowing particle trail
+(function(){
+  const cv=document.getElementById('trailCanvas');
+  const ctx=cv.getContext('2d');
+  let W,H;
+  function resize(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight}
+  resize();window.addEventListener('resize',resize);
+
+  const particles=[];
+  class TrailPt{
+    constructor(x,y){
+      this.x=x;this.y=y;
+      this.life=1;
+      this.decay=.045+Math.random()*.03;
+      this.r=Math.random()*2.5+1;
+      this.vx=(Math.random()-.5)*.6;
+      this.vy=(Math.random()-.5)*.6;
+    }
+    update(){
+      this.x+=this.vx;this.y+=this.vy;
+      this.life-=this.decay;this.r*=.96;
+    }
+    draw(){
+      ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
+      const g=ctx.createRadialGradient(this.x,this.y,0,this.x,this.y,this.r*2);
+      g.addColorStop(0,`rgba(0,212,255,${this.life*.9})`);
+      g.addColorStop(1,`rgba(123,94,255,0)`);
+      ctx.fillStyle=g;ctx.fill();
+    }
+  }
+
+  let frame=0;
+  function animate(){
+    ctx.clearRect(0,0,W,H);
+    frame++;
+    if(frame%2===0) particles.push(new TrailPt(mx,my));
+    for(let i=particles.length-1;i>=0;i--){
+      particles[i].update();particles[i].draw();
+      if(particles[i].life<=0)particles.splice(i,1);
+    }
+    requestAnimationFrame(animate);
+  }
+  animate();
+})();
+
+/* ═══ CANVAS PARTICLE UNIVERSE ═══ */
+(function(){
+  const cv=document.getElementById('universe');
+  const ctx=cv.getContext('2d');
+  let W,H,pts=[],lines=[];
+  const N=90,CONN_DIST=140,MOUSE={x:-999,y:-999};
+
+  function resize(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight}
+  resize();window.addEventListener('resize',resize);
+
+  document.addEventListener('mousemove',e=>{MOUSE.x=e.clientX;MOUSE.y=e.clientY});
+
+  class Pt{
+    constructor(){this.reset()}
+    reset(){
+      this.x=Math.random()*W;this.y=Math.random()*H;
+      this.vx=(Math.random()-.5)*.35;this.vy=(Math.random()-.5)*.35;
+      this.r=Math.random()*1.5+.5;this.a=Math.random();
+    }
+    update(){
+      this.x+=this.vx;this.y+=this.vy;
+      if(this.x<0||this.x>W)this.vx*=-1;
+      if(this.y<0||this.y>H)this.vy*=-1;
+      // mouse repel
+      const dx=this.x-MOUSE.x,dy=this.y-MOUSE.y,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<80){this.x+=dx/d*1.5;this.y+=dy/d*1.5}
+    }
+    draw(){
+      ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(0,180,255,${this.a*.7})`;ctx.fill();
+    }
+  }
+
+  for(let i=0;i<N;i++)pts.push(new Pt());
+
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    // connections
+    for(let i=0;i<pts.length;i++){
+      for(let j=i+1;j<pts.length;j++){
+        const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);
+        if(d<CONN_DIST){
+          const a=(1-d/CONN_DIST)*.3;
+          ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);
+          ctx.strokeStyle=`rgba(0,180,255,${a})`;ctx.lineWidth=.5;ctx.stroke();
+        }
+      }
+    }
+    pts.forEach(p=>{p.update();p.draw()});
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+/* ═══ NAV SCROLL ═══ */
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>40);
+});
+
+/* ═══ SCROLL REVEAL ═══ */
+const revEls=document.querySelectorAll('.r');
+const revObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')});
+},{threshold:.1});
+revEls.forEach(e=>revObs.observe(e));
+
+/* ═══ PRICING TOGGLE ═══ */
+let isAnnual=false;
+function togglePricing(){
+  isAnnual=!isAnnual;
+  document.getElementById('pricingToggle').classList.toggle('on',isAnnual);
+  document.querySelectorAll('.p-val').forEach(el=>{
+    const v=isAnnual?el.dataset.y:el.dataset.m;
+    if(v){el.textContent=Number(v).toLocaleString('es-MX')}
+  });
+}
+
+/* ═══ FAQ ═══ */
+function toggleFaq(el){
+  const item=el.closest('.faq-item');
+  const wasOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!wasOpen)item.classList.add('open');
+}
+
+/* ═══ MODAL ═══ */
+function openModal(){document.getElementById('modalBg').classList.add('show')}
+function closeModal(){document.getElementById('modalBg').classList.remove('show')}
+function closeModalOutside(e){if(e.target===document.getElementById('modalBg'))closeModal()}
+function switchMTab(btn,tab){
+  document.querySelectorAll('.m-tab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');
+  document.getElementById('f-login').style.display=tab==='login'?'block':'none';
+  document.getElementById('f-signup').style.display=tab==='signup'?'block':'none';
+}
+
+/* ═══ CHATBOT with Claude API ═══ */
+let chatOpen=false;
+const chatHistory=[];
+
+function toggleChat(){
+  chatOpen=!chatOpen;
+  document.getElementById('chatWin').classList.toggle('open',chatOpen);
+  document.getElementById('chatBadge').style.display='none';
+  document.getElementById('chatFabIcon').textContent=chatOpen?'✕':'💬';
+  if(chatOpen)document.getElementById('cwInput').focus();
+}
+function openChatWindow(){
+  if(!chatOpen)toggleChat();
+}
+
+function addMsg(text,role){
+  const msgs=document.getElementById('cwMsgs');
+  const d=document.createElement('div');d.className=`cm ${role}`;
+  const now=new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});
+  d.innerHTML=`<div class="cm-bubble">${text.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')}</div><div class="cm-t">${now}</div>`;
+  msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+}
+
+function showTyping(){
+  const msgs=document.getElementById('cwMsgs');
+  const d=document.createElement('div');d.id='cwTyping';d.className='cm ai';
+  d.innerHTML='<div class="typing-ind"><div class="ti-dot"></div><div class="ti-dot"></div><div class="ti-dot"></div></div>';
+  msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+}
+function removeTyping(){const t=document.getElementById('cwTyping');if(t)t.remove()}
+
+async function getAIResponse(userMsg){
+  chatHistory.push({role:'user',content:userMsg});
+  const systemPrompt=`Eres Axia, la asesora de inteligencia artificial de Impulsa IA, una agencia digital mexicana líder en servicios de IA para negocios.
+
+Tu personalidad: profesional pero cercana, entusiasta, empática, orientada a resultados. Hablas en español mexicano natural.
+
+Servicios que ofrece Impulsa IA:
+1. Edición de Videos — Reels, YouTube, TikTok, ads
+2. Publicidad Digital — Meta Ads, Google Ads, TikTok Ads con IA
+3. Marketing Digital — SEO, contenido, growth hacking
+4. Diseño de Páginas Web — Sitios modernos de alta conversión
+5. Desarrollo de Software — Apps y sistemas a medida
+6. Agentes de Texto IA — Automatización con IA generativa
+7. Chatbots — Asistentes 24/7 entrenados con info del negocio
+8. Implementación de IA — Transformación de procesos internos
+
+Planes:
+- Starter: $2,499/mes (chatbot, web, marketing básico, 4 videos/mes)
+- Growth: $7,999/mes (todo lo anterior + ads, agentes IA, videos ilimitados, asesor dedicado)
+- Enterprise: Precio personalizado (suite completa + software + implementación IA)
+
+Tu objetivo: entender las necesidades del cliente, recomendar el servicio o plan ideal, y motivarlos a agendar una consulta gratuita. Sé concisa (máximo 3 párrafos). Usa emojis con moderación. Termina con una pregunta para continuar la conversación si es apropiado.
+
+Información de contacto real de Impulsa IA:
+- Teléfono / WhatsApp: 4432243728
+- Correo electrónico: coronac668@gmail.com
+Cuando el cliente pida contacto directo, dale siempre estos datos reales.`;
+
+  try{
+    const res=await fetch('/api/chat',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        system:systemPrompt,
+        messages:chatHistory
+      })
+    });
+    const data=await res.json();
+    const reply=data.content?data.content.map(c=>c.text||'').join(''):'Disculpa, hubo un problema. Por favor contáctanos directamente:\n📱 WhatsApp: 4432243728\n📧 coronac668@gmail.com';
+    chatHistory.push({role:'assistant',content:reply});
+    return reply;
+  }catch(err){
+    return 'Parece que hay un problema de conexión. Contáctanos directamente:\n📱 WhatsApp: 4432243728\n📧 coronac668@gmail.com\n¡Estamos aquí para ayudarte! 🚀';
+  }
+}
+
+async function cwSend(){
+  const inp=document.getElementById('cwInput');
+  const msg=inp.value.trim();if(!msg)return;
+  addMsg(msg,'u');inp.value='';
+  document.getElementById('cwQuick').style.display='none';
+  showTyping();
+  const reply=await getAIResponse(msg);
+  removeTyping();addMsg(reply,'ai');
+}
+
+async function qReply(text){
+  addMsg(text,'u');
+  document.getElementById('cwQuick').style.display='none';
+  showTyping();
+  const reply=await getAIResponse(text);
+  removeTyping();addMsg(reply,'ai');
+}
+
+function cwKey(e){if(e.key==='Enter')cwSend()}
+</script>
+</body>
+</html>
